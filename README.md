@@ -100,6 +100,14 @@ The app is pinned to a light theme in `.streamlit/config.toml`: white background
 
 ## Dashboards
 
+![Answer quality: 48% correct, 10% citation correct, every unanswerable question refused, and the top-5 against top-2 comparison](docs/images/quality.png)
+
+Answer quality, with the top-5 against top-2 comparison and the three worst failures from the run.
+
+![Performance: mean 29.5 seconds, median 30.2, p95 40.0, peak memory 1674 MB, and the settings behind them](docs/images/performance.png)
+
+Performance: the response time spread rather than only the average, and the configuration that produced every number.
+
 Two self-contained HTML dashboards, generated from the result files:
 
 ```bash
