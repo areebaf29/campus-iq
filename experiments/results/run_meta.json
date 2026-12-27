@@ -9,10 +9,31 @@
   "max_tokens": 160,
   "temperature": 0.1,
   "num_ctx": 2048,
+  "runs": {
+    "baseline": {
+      "file": "baseline.csv",
+      "setting": "top-5 retrieval, 500/100 chunks",
+      "questions": 25,
+      "chunks_indexed": 74
+    },
+    "top2": {
+      "file": "top2.csv",
+      "setting": "top-2 retrieval, 500/100 chunks",
+      "questions": 25,
+      "chunks_indexed": 74
+    },
+    "chunk_800_150": {
+      "file": "improved.csv",
+      "setting": "top-5 retrieval, 800/150 chunks",
+      "questions": 25,
+      "chunks_indexed": 70,
+      "note": "Ran to completion. Every quality metric was identical to baseline because each page fits inside one chunk at both sizes; kept as a null result, not as the headline comparison."
+    }
+  },
   "not_measured": [
     ["Faster hardware", "Not measured. This is one CPU core at 1.9 GB RAM; a laptop with four cores should be quicker, but that number does not exist yet."],
     ["Ollama runtime", "Not measured. Ollama could not be installed on the build machine, so every figure comes from the llama.cpp adapter on the same model weights."],
-    ["800/150 chunking", "Not measured yet. The index is built; the run has not finished, so there is no before-and-after column."],
-    ["First question after launch", "Excluded. Model load time is not in these figures; the model was warmed before timing started."]
+    ["First question after launch", "Excluded. Model load time is not in these figures; the model was warmed before timing started."],
+    ["Deeper retrieval, top-8", "Not measured. Suggested as the next experiment after top-2 lost accuracy."]
   ]
 }
