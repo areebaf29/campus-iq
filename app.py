@@ -1,7 +1,7 @@
 """CampusIQ — Streamlit application.
 
 Run with:  streamlit run app.py
-Everything heavy happens locally: PDF parsing, embeddings, FAISS, generation.
+PDF parsing, embeddings, retrieval and generation happen in this process or a local service.
 """
 from __future__ import annotations
 
@@ -78,10 +78,10 @@ ui.gap()
 
 # ------------------------------------------------------------------- upload step
 with st.container(border=True):
-    ui.step_heading("1", "Document", "A PDF of 40 pages or more. Everything below runs on this machine.")
+    ui.step_heading("1", "Document", "A PDF of 40 pages or more.")
     if not runtime_ok:
         ui.notice(
-            "The local model is not running. Start Ollama and run: ollama pull qwen2.5:1.5b, "
+            "The model is not running. Start Ollama and run: ollama pull qwen2.5:1.5b, "
             "then ollama create campusiq-model -f Modelfile. Without Ollama, set CAMPUSIQ_RUNTIME=llamacpp "
             "and CAMPUSIQ_MODEL_PATH to a Qwen2.5-1.5B GGUF file."
         )
@@ -200,8 +200,8 @@ with st.expander("How this works"):
     st.markdown(
         """
 1. The PDF is parsed page by page, so every chunk keeps its physical page number.
-2. Chunks are embedded locally and stored in a FAISS index on this machine.
-3. A question retrieves the closest passages and the local model answers only from them.
+2. Chunks are embedded and stored in a FAISS index.
+3. A question retrieves the closest passages and the model answers only from them.
 4. Every sentence should carry a page citation; pages that were not retrieved are flagged.
 5. If the evidence does not answer the question, CampusIQ says so instead of guessing.
         """
