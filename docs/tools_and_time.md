@@ -23,10 +23,14 @@ About five hours of working time, of which roughly:
 - 1 hour on the pipeline (extraction, chunking, embeddings, FAISS, retrieval).
 - 1 hour on prompting, citations and abstention.
 - 40 minutes on the Streamlit interface.
-- 1 hour 20 minutes on EdgeBench: writing the 25 questions, indexing two configurations, running 19 questions twice over, grading answers by hand, computing metrics.
+- 2 hours 30 minutes on EdgeBench: writing the 25 questions, building three indexes, running 75 questions in total across three configurations, grading every answer by hand, computing the metrics and the comparisons.
 - 40 minutes on the README and this note.
 
 The single biggest time cost was CPU inference: 29 seconds per answer, and re-indexing after every chunking change.
+
+## Where the time went, in one line
+
+Two full 25-question runs on one CPU core, about 25 minutes of pure generation each, plus two re-indexings. Grading 25 answers by hand twice took about 30 minutes and was the most useful half hour of the project.
 
 ## What I would build in week one
 
