@@ -117,7 +117,13 @@ python edgebench/failure_analysis.py --results experiments/results/baseline.csv 
 
 Generation settings for every question: `num_ctx` 2048, `max_tokens` 160, temperature 0.1, top-5 retrieved passages, 600-token evidence budget, seed 42.
 
-![EdgeBench baseline results](docs/baseline_results.png)
+![Answer quality dashboard: 48% correct, 10% citation correct, 100% of unanswerable questions refused, and the three worst failures side by side](docs/images/quality.png)
+
+Answer quality: what the model got right, where it failed, and the three worst failures read back against the syllabus.
+
+![Performance dashboard: mean 29.5 seconds, median 30.2, p95 40.0, peak memory 1674 MB, and the settings that produced them](docs/images/performance.png)
+
+Performance: the response time spread rather than only the average, with the configuration that produced every number.
 
 | Metric | Baseline (500/100, 25 questions) |
 | --- | --- |
@@ -163,10 +169,12 @@ campusiq/                  product code, one package per layer
 edgebench/                 questions, runner, metrics, comparison, failures
 experiments/results/       measured CSVs, metrics JSON, failure analysis
 data/documents/            place the sample PDF here (not committed)
+pages/                      Streamlit evaluation page
 tests/                     unit tests, no model or network required
-tools/                     index cache builder, figure generator
-docs/                      pipeline and results figures, tools and time note,
-                           walkthrough, limitations
+tools/                     index cache builder, dashboard builder, test report,
+                           pipeline figure
+docs/                      pipeline diagram, dashboards, test case document,
+                           tools and time note, walkthrough, limitations
 Modelfile                  Ollama model definition for campusiq-model
 ```
 
@@ -174,16 +182,14 @@ Run the tests with `pytest -q`: 43 tests, no model and no network. They cover PD
 validation, page extraction, empty pages, chunk metadata and overlap, citation
 parsing, abstention logic and the FAISS round trip.
 
-The two figures are generated from the code and the measured results, not drawn
-by hand:
+![The test suite running: 43 passed in 0.97 seconds, listed test by test](docs/images/pytest_run.png)
 
-```bash
-pip install matplotlib          # docs only, not needed to run CampusIQ
-python tools/make_docs_figures.py
-```
+The suite as it runs, one line per test.
 
-`tools/make_docs_figures.py` reads `experiments/results/baseline_metrics.json`,
-so the chart cannot show a number the evaluation did not produce.
+The behaviour those tests pin down is written out question by question in
+[`docs/test_cases.pdf`](docs/test_cases.pdf), with the same content in
+[`docs/test_cases.md`](docs/test_cases.md): the case, what it expects, and what
+would count as a failure.
 
 ## Platform roadmap
 
