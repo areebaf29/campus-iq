@@ -94,6 +94,28 @@ streamlit run app.py
 
 This is the path that produced the numbers below, because Ollama could not be installed in the environment where this was built.
 
+## Appearance
+
+The app is pinned to a light theme in `.streamlit/config.toml`: white background, near-black text, one brick accent, grey secondary text, light sidebar. That file overrides the operating system theme, so the product looks the same on every machine. The dashboards use the same palette.
+
+## Dashboards
+
+Two self-contained HTML dashboards, generated from the result files:
+
+```bash
+python tools/make_dashboards.py
+```
+
+That one command rewrites `docs/dashboard_quality.html` and `docs/dashboard_performance.html` from whatever is in `experiments/results/`; nothing in those pages is typed in by hand. The Streamlit app has the same two views under Evaluation, in the sidebar, and it re-reads the result files on every render and refreshes itself every 30 seconds while open. Both the HTML pages and the Streamlit page print the time the data was last written and the time the page was rendered.
+
+To be plain about what that means: the pages reflect the newest results **in the folder** when they are regenerated or refreshed. This is not a live server, it does not poll anything, and it has no internet connection.
+
+## Tests
+
+`docs/test_cases.md` and `docs/test_cases.pdf` list all 43 test cases with their inputs and expected results, followed by the captured output of `python -m pytest tests -v`:
+
+![pytest run](docs/images/pytest_run.png)
+
 ## Reproduce the evaluation
 
 ```bash
@@ -113,17 +135,9 @@ python edgebench/failure_analysis.py --results experiments/results/baseline.csv 
 
 ## Measured results
 
-**What was actually run, and what was not.** All 25 questions were run: 10 easy, 10 hard and 5 unanswerable. The 800/150 configuration was indexed but not run, so there is no before-and-after table yet; the comparison script is in the repository and produces it as soon as the second run exists. Ollama was not available in this environment (its download URLs returned 404 from the build machine), so all numbers below come from the llama.cpp adapter running the same Qwen2.5-1.5B-Instruct weights, Q4_K_M, on one CPU core with 1.9 GB RAM. Nothing below is estimated.
+**What was actually run, and what was not.** All 25 questions were run: 10 easy, 10 hard and 5 unanswerable. Three configurations were run on all 25 questions, so both before-and-after tables below are measured on both sides: baseline, top-2 retrieval, and 800/150 chunks. Ollama was not available in this environment (its download URLs returned 404 from the build machine), so all numbers below come from the llama.cpp adapter running the same Qwen2.5-1.5B-Instruct weights, Q4_K_M, on one CPU core with 1.9 GB RAM. Nothing below is estimated.
 
 Generation settings for every question: `num_ctx` 2048, `max_tokens` 160, temperature 0.1, top-5 retrieved passages, 600-token evidence budget, seed 42.
-
-![Answer quality dashboard: 48% correct, 10% citation correct, 100% of unanswerable questions refused, and the three worst failures side by side](docs/images/quality.png)
-
-Answer quality: what the model got right, where it failed, and the three worst failures read back against the syllabus.
-
-![Performance dashboard: mean 29.5 seconds, median 30.2, p95 40.0, peak memory 1674 MB, and the settings that produced them](docs/images/performance.png)
-
-Performance: the response time spread rather than only the average, with the configuration that produced every number.
 
 | Metric | Baseline (500/100, 25 questions) |
 | --- | --- |
@@ -139,6 +153,32 @@ Performance: the response time spread rather than only the average, with the con
 | Median response time | 30.2 s |
 | P95 response time | 40.0 s |
 | Peak memory (process RSS) | 1673.7 MB |
+
+### One setting changed: retrieval depth, top-5 down to top-2
+
+Same model, same prompt, same embeddings, same 500/100 chunks, same 25 questions, same grading. The only difference is how many passages the model is given.
+
+| Metric | Baseline top-5 | Experiment top-2 | Difference |
+| --- | --- | --- | --- |
+| Overall accuracy | 48.0% | 44.0% | -4.0 pp |
+| Easy accuracy | 30.0% | 20.0% | -10.0 pp |
+| Hard accuracy | 40.0% | 40.0% | +0.0 pp |
+| Citation correct | 10.0% | 5.0% | -5.0 pp |
+| Expected page retrieved | 75.0% | 50.0% | -25.0 pp |
+| Invented or wrong fact | 25.0% | 30.0% | +5.0 pp |
+| False abstention | 30.0% | 25.0% | -5.0 pp |
+| Correct abstentions | 100.0% | 100.0% | +0.0 pp |
+| Mean latency | 29.53 s | 25.07 s | -4.46 s |
+| P95 latency | 39.98 s | 36.82 s | -3.16 s |
+| Peak memory | 1674 MB | 1644 MB | -30 MB |
+
+This one bites. Halving the evidence dropped the expected page out of context for a quarter of the answerable questions (recall 75.0% to 50.0%), and accuracy, easy accuracy and citation accuracy all fell with it. Two things improved: false abstentions fell 30.0% to 25.0%, and it got about four seconds faster per answer because the prompt is half the length. Invented facts rose 25.0% to 30.0%: with less evidence in front of it, the model filled gaps.
+
+The lesson for the product is the opposite of "less is more": at this model size, five passages is already tight, and cutting evidence buys speed at the cost of accuracy. The next experiment should go the other way, top-8 with a section-level chunking pass.
+
+#### Second experiment: chunk size, a null result
+
+Changing chunks from 500/100 to 800/150 changed nothing: 48.0% accuracy on both, 10.0% citation on both, 75.0% retrieval on both, and latency and memory within a second and four megabytes. Every page of this syllabus is shorter than 500 tokens, so one page becomes one chunk at both settings; the index went from 74 chunks to 70 and retrieval returned the same pages for all 25 questions. The setting had nothing to act on. That is why the retrieval-depth experiment above is the headline.
 
 The gap between retrieval and answering is the story: the right page was retrieved for 15 of 20 answerable questions, but only 7 of them were answered correctly and only 2 cited the right page. Retrieval is not the bottleneck; prompt-level reasoning over tables and long pages is.
 
@@ -167,29 +207,18 @@ Full text in `experiments/results/failure_analysis.md`.
 app.py                     Streamlit application
 campusiq/                  product code, one package per layer
 edgebench/                 questions, runner, metrics, comparison, failures
-experiments/results/       measured CSVs, metrics JSON, failure analysis
-data/documents/            place the sample PDF here (not committed)
-pages/                      Streamlit evaluation page
-tests/                     unit tests, no model or network required
-tools/                     index cache builder, dashboard builder, test report,
+experiments/results/       measured CSVs, metrics JSON, failure analysis, comparison
+pages/2_Evaluation.py      the Evaluation views inside the app
+tools/                     dashboard build, test report, resumable index builder,
                            pipeline figure
-docs/                      pipeline diagram, dashboards, test case document,
-                           tools and time note, walkthrough, limitations
+docs/                      pipeline diagram, dashboards, screenshots, test cases,
+                           walkthrough, tools and time note
+data/documents/            place the sample PDF here (not committed)
+tests/                     unit tests, no model or network required
 Modelfile                  Ollama model definition for campusiq-model
 ```
 
-Run the tests with `pytest -q`: 43 tests, no model and no network. They cover PDF
-validation, page extraction, empty pages, chunk metadata and overlap, citation
-parsing, abstention logic and the FAISS round trip.
-
-![The test suite running: 43 passed in 0.97 seconds, listed test by test](docs/images/pytest_run.png)
-
-The suite as it runs, one line per test.
-
-The behaviour those tests pin down is written out question by question in
-[`docs/test_cases.pdf`](docs/test_cases.pdf), with the same content in
-[`docs/test_cases.md`](docs/test_cases.md): the case, what it expects, and what
-would count as a failure.
+Run the tests with `pytest -q`. They cover PDF validation, page extraction, empty pages, chunk metadata and overlap, citation parsing, abstention logic and the FAISS round trip. None of them need a model.
 
 ## Platform roadmap
 
