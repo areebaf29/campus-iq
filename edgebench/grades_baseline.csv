@@ -18,3 +18,9 @@ H06,1,0,0,"Both subjects correct, cited p.12 instead of p.4."
 H07,0,1,0,Said 30 credits and 70 clock hours; it read the CIE/SEE marks as credits and hours.
 H08,0,1,0,"Listed OE603 Non-Conventional Energy Sources, an open elective, not a PE-V course."
 H09,0,0,0,False abstention. Page 36 was retrieved with all three books.
+H10,0,0,0,"Answer was p.68 p.50, no content. Experiment 6 asks for TPR, FPR, precision and recall."
+U01,1,0,1,Correctly abstained: hostel fees are not in the document.
+U02,1,0,1,Correctly abstained: no placement data in the document.
+U03,1,0,1,Correctly abstained: no Vice Chancellor named.
+U04,1,0,1,Correctly abstained: no attendance rule in the document.
+U05,1,0,1,Correctly abstained: no GPU cluster mentioned.
