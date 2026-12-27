@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusIQ · answer quality</title><style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 40px 32px 56px; background: #faf7f2; color: #221f1c;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px; line-height: 1.55;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+.masthead { border-bottom: 2px solid #221f1c; padding-bottom: 14px; margin-bottom: 26px;
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.masthead .brand { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #7c736a; font-weight: 700; }
+.masthead h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 0; font-weight: 600; }
+.masthead .stamp { margin-left: auto; font-size: 12.5px; color: #7c736a; }
+.grid { display: grid; gap: 18px; }
+.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .cols-4, .cols-3, .cols-2 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .cols-4, .cols-3, .cols-2 { grid-template-columns: 1fr; } }
+.card { background: #ffffff; border: 1px solid #e3dbcf; border-radius: 10px; padding: 18px 20px; }
+.card h2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #7c736a;
+  margin: 0 0 10px; font-weight: 700; }
+.kpi { font-family: Georgia, serif; font-size: 34px; line-height: 1.1; margin: 0; }
+.kpi small { font-family: inherit; font-size: 14px; color: #7c736a; margin-left: 6px; }
+.sub { font-size: 12.5px; color: #7c736a; margin: 6px 0 0; }
+.panel { background: #ffffff; border: 1px solid #e3dbcf; border-radius: 10px; padding: 22px 24px; margin-top: 18px; }
+.panel h3 { font-family: Georgia, serif; font-size: 19px; margin: 0 0 4px; font-weight: 600; }
+.panel p.lede { margin: 0 0 14px; color: #7c736a; font-size: 13.5px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: #7c736a; margin-top: 10px; }
+.legend span.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+table.plain { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.plain th { text-align: left; font-weight: 600; color: #7c736a; border-bottom: 1px solid #e3dbcf;
+  padding: 8px 10px 8px 0; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+table.plain td { padding: 9px 10px 9px 0; border-bottom: 1px solid #f1ece4; vertical-align: top; }
+table.plain td.num { font-variant-numeric: tabular-nums; }
+.note { font-size: 12.5px; color: #7c736a; margin-top: 18px; }
+.note strong { color: #221f1c; }
+footer { margin-top: 26px; padding-top: 14px; border-top: 1px solid #e3dbcf; font-size: 12px; color: #7c736a; }
+</style></head>
+<body><div class="wrap">
+  <div class="masthead">
+    <span class="brand">EDGEWISE · CampusIQ</span>
+    <h1>Answer quality on 25 questions</h1>
+    <span class="stamp">EdgeBench baseline · 500-token chunks · measured 27 Dec 2026</span>
+  </div>
+
+  <div class="grid cols-4">
+    <div class="card"><h2>Answers correct</h2><p class="kpi">48.0%<small>12 of 25</small></p>
+      <p class="sub">Includes the 5 correct refusals.</p></div>
+    <div class="card"><h2>Answerable, correct</h2><p class="kpi">35.0%<small>7 of 20</small></p>
+      <p class="sub">Easy 3/10, hard 4/10.</p></div>
+    <div class="card"><h2>Cited the right page</h2><p class="kpi">10.0%<small>2 of 20</small></p>
+      <p class="sub">The weakest number on this page.</p></div>
+    <div class="card"><h2>Refused when it should</h2><p class="kpi">100.0%<small>5 of 5</small></p>
+      <p class="sub">No invented answer on a silent document.</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>What the model gets right</h3>
+    <p class="lede">Share of questions answered correctly, and the two retrieval checks that explain why. Retrieval finds the right page far more often than the model uses it.</p>
+    <svg viewBox="0 0 980 264" width="100%" height="264" role="img"><line x1="250.0" y1="10" x2="250.0" y2="238" stroke="#e3dbcf" stroke-width="1"/><text x="250.0" y="256" fill="#7c736a" font-size="11" text-anchor="middle">0%</text><line x1="410.0" y1="10" x2="410.0" y2="238" stroke="#e3dbcf" stroke-width="1"/><text x="410.0" y="256" fill="#7c736a" font-size="11" text-anchor="middle">25%</text><line x1="570.0" y1="10" x2="570.0" y2="238" stroke="#e3dbcf" stroke-width="1"/><text x="570.0" y="256" fill="#7c736a" font-size="11" text-anchor="middle">50%</text><line x1="730.0" y1="10" x2="730.0" y2="238" stroke="#e3dbcf" stroke-width="1"/><text x="730.0" y="256" fill="#7c736a" font-size="11" text-anchor="middle">75%</text><line x1="890.0" y1="10" x2="890.0" y2="238" stroke="#e3dbcf" stroke-width="1"/><text x="890.0" y="256" fill="#7c736a" font-size="11" text-anchor="middle">100%</text><text x="236" y="35" fill="#221f1c" font-size="13" text-anchor="end">Overall accuracy</text><rect x="250" y="10" width="307.2" height="28" rx="3" fill="#b9573a"/><text x="567.2" y="35" fill="#221f1c" font-size="12.5" font-weight="600">48.0%</text><text x="619.2" y="35" fill="#7c736a" font-size="11.5">12/25</text><text x="236" y="79" fill="#221f1c" font-size="13" text-anchor="end">Easy questions</text><rect x="250" y="54" width="192.0" height="28" rx="3" fill="#b9573a"/><text x="452.0" y="79" fill="#221f1c" font-size="12.5" font-weight="600">30.0%</text><text x="504.0" y="79" fill="#7c736a" font-size="11.5">3/10</text><text x="236" y="123" fill="#221f1c" font-size="13" text-anchor="end">Hard questions</text><rect x="250" y="98" width="256.0" height="28" rx="3" fill="#b9573a"/><text x="516.0" y="123" fill="#221f1c" font-size="12.5" font-weight="600">40.0%</text><text x="568.0" y="123" fill="#7c736a" font-size="11.5">4/10</text><text x="236" y="167" fill="#221f1c" font-size="13" text-anchor="end">Citation correct</text><rect x="250" y="142" width="64.0" height="28" rx="3" fill="#b9573a"/><text x="324.0" y="167" fill="#221f1c" font-size="12.5" font-weight="600">10.0%</text><text x="376.0" y="167" fill="#7c736a" font-size="11.5">2/20</text><text x="236" y="211" fill="#221f1c" font-size="13" text-anchor="end">Expected page retrieved</text><rect x="250" y="186" width="480.0" height="28" rx="3" fill="#b9573a"/><text x="740.0" y="211" fill="#221f1c" font-size="12.5" font-weight="600">75.0%</text><text x="792.0" y="211" fill="#7c736a" font-size="11.5">15/20</text><line x1="250" y1="10" x2="250" y2="238" stroke="#221f1c" stroke-width="1"/></svg>
+    <div class="legend"><span><span class="sw" style="background:#b9573a"></span>correct or matched</span>
+      <span>counts on the right are questions, not percentages</span></div>
+  </div>
+
+  <div class="panel">
+    <h3>Where it fails</h3>
+    <p class="lede">Both rates use the 20 answerable questions as the denominator, so they can be read against the accuracy above.</p>
+    <svg viewBox="0 0 980 132" width="100%" height="132" role="img"><line x1="250.0" y1="10" x2="250.0" y2="106" stroke="#e3dbcf" stroke-width="1"/><text x="250.0" y="124" fill="#7c736a" font-size="11" text-anchor="middle">0%</text><line x1="410.0" y1="10" x2="410.0" y2="106" stroke="#e3dbcf" stroke-width="1"/><text x="410.0" y="124" fill="#7c736a" font-size="11" text-anchor="middle">25%</text><line x1="570.0" y1="10" x2="570.0" y2="106" stroke="#e3dbcf" stroke-width="1"/><text x="570.0" y="124" fill="#7c736a" font-size="11" text-anchor="middle">50%</text><line x1="730.0" y1="10" x2="730.0" y2="106" stroke="#e3dbcf" stroke-width="1"/><text x="730.0" y="124" fill="#7c736a" font-size="11" text-anchor="middle">75%</text><line x1="890.0" y1="10" x2="890.0" y2="106" stroke="#e3dbcf" stroke-width="1"/><text x="890.0" y="124" fill="#7c736a" font-size="11" text-anchor="middle">100%</text><text x="236" y="35" fill="#221f1c" font-size="13" text-anchor="end">Invented or wrong fact</text><rect x="250" y="10" width="160.0" height="28" rx="3" fill="#6b7d5b"/><text x="420.0" y="35" fill="#221f1c" font-size="12.5" font-weight="600">25.0%</text><text x="472.0" y="35" fill="#7c736a" font-size="11.5">5/20 answerable</text><text x="236" y="79" fill="#221f1c" font-size="13" text-anchor="end">False abstention</text><rect x="250" y="54" width="192.0" height="28" rx="3" fill="#6b7d5b"/><text x="452.0" y="79" fill="#221f1c" font-size="12.5" font-weight="600">30.0%</text><text x="504.0" y="79" fill="#7c736a" font-size="11.5">6/20 answerable</text><line x1="250" y1="10" x2="250" y2="106" stroke="#221f1c" stroke-width="1"/></svg>
+    <div class="legend"><span><span class="sw" style="background:#6b7d5b"></span>failure rate, lower is better</span></div>
+  </div>
+
+  <div class="panel">
+    <h3>The three worst failures, as measured</h3>
+    <table class="plain">
+      <tr><th>Question</th><th>What it answered</th><th>What was right</th></tr>
+      <tr><td class="num">H07</td><td>30 credits and a 70 clock hour exam</td><td>2 credits, 2 hour exam (p.5)</td></tr>
+      <tr><td class="num">H08</td><td>Open electives with OE codes</td><td>PE-V electives of semester VIII (p.11)</td></tr>
+      <tr><td class="num">E03</td><td>PC601AD</td><td>PC503AD (p.35, which was retrieved first)</td></tr>
+    </table>
+    <p class="note"><strong>Read together:</strong> 15 of 20 answerable questions had the right page retrieved, but only 7 were answered correctly and 2 cited that page. The bottleneck is the answering step, not the search.</p>
+  </div>
+
+  <footer>CampusIQ / EDGEWISE · EdgeBench baseline run · 25 questions (10 easy, 10 hard, 5 unanswerable) · model Qwen2.5-1.5B-Instruct Q4_K_M via llama.cpp, CPU only · every value on this page is computed from experiments/results/baseline.csv.</footer>
+</div></body></html>

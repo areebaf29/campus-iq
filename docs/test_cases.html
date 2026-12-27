@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+    @page { size: A4; margin: 16mm 14mm; }
+    body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:#221f1c; font-size:10.5px; line-height:1.5; }
+    h1 { font-family: Georgia, serif; font-size:22px; margin:0 0 4px; }
+    h2 { font-family: Georgia, serif; font-size:14px; margin:18px 0 6px; border-bottom:1px solid #d8cfc2; padding-bottom:3px; }
+    .meta { color:#7c736a; font-size:10px; margin-bottom:14px; }
+    .meta strong { color:#221f1c; }
+    table { width:100%; border-collapse:collapse; margin-bottom:10px; }
+    th { text-align:left; font-size:8.6px; text-transform:uppercase; letter-spacing:.06em; color:#7c736a;
+          border-bottom:1px solid #d8cfc2; padding:4px 6px 4px 0; }
+    td { padding:4px 6px 4px 0; border-bottom:1px solid #f0eae1; vertical-align:top; font-size:9.6px; }
+    code { font-family:"DejaVu Sans Mono",monospace; font-size:8.8px; color:#8a4b34; }
+    .result { background:#f5f1ea; border:1px solid #e3dbcf; border-radius:6px; padding:8px 10px; font-size:10px; }
+    img { width:100%; border-radius:6px; margin-top:8px; }
+    pre { font-family:"DejaVu Sans Mono",monospace; font-size:8.2px; white-space:pre-wrap; background:#f7f3ec; padding:8px; border-radius:6px; }
+    .note { font-size:9.6px; color:#4b443d; }
+    </style></head><body>
+    <h1>Test cases and test run</h1>
+    <div class="meta">CampusIQ · EDGEWISE · EdgeBench baseline<br>
+    Run date: 27 December 2026, 20:59 IST · Linux x86-64, one CPU core, 1.9 GB RAM, Python 3.10.12, pytest 9.2.0</div>
+    <div class="result"><strong>43 passed, 0 failed.</strong> 43 passed in 0.97s</div>
+    <h2>Document validation and page extraction</h2><table><tr><th>ID</th><th>Test</th><th>What it checks</th><th>Input</th><th>Expected result</th></tr><tr><td>DL-01</td><td><code>test_accepts_valid_pdf</code></td><td>A real PDF is accepted and its facts are returned</td><td>2-page PDF generated in the test</td><td>page_count 2, name returned</td></tr><tr><td>DL-02</td><td><code>test_rejects_non_pdf</code></td><td>A non-PDF file is refused</td><td>notes.txt containing text</td><td>DocumentError raised</td></tr><tr><td>DL-03</td><td><code>test_rejects_missing_file</code></td><td>A missing path is refused</td><td>path that does not exist</td><td>DocumentError raised</td></tr><tr><td>DL-04</td><td><code>test_rejects_empty_file</code></td><td>A zero-byte file is refused</td><td>empty .pdf</td><td>DocumentError raised</td></tr><tr><td>DL-05</td><td><code>test_rejects_too_few_pages</code></td><td>A page minimum is enforced when set</td><td>2-page PDF with min_pages=10</td><td>DocumentError raised</td></tr><tr><td>DL-06</td><td><code>test_rejects_garbage_pdf</code></td><td>A corrupt file with a PDF header is refused</td><td>bytes starting %PDF-1.4 then junk</td><td>DocumentError raised</td></tr><tr><td>DL-07</td><td><code>test_extracts_one_entry_per_page</code></td><td>Extraction keeps one entry per page in order</td><td>4-page PDF with course text</td><td>4 pages numbered 1-4, text present</td></tr><tr><td>DL-08</td><td><code>test_blank_pages_are_reported_not_dropped</code></td><td>Blank pages are reported, never dropped</td><td>3-page PDF with no text</td><td>3 pages kept, all flagged empty</td></tr></table><h2>Text cleaning</h2><table><tr><th>ID</th><th>Test</th><th>What it checks</th><th>Input</th><th>Expected result</th></tr><tr><td>CL-01</td><td><code>test_hyphenated_line_break_is_joined</code></td><td>Hyphenated line breaks are repaired</td><td>machine learn-\ning models</td><td>contains &#x27;learning&#x27;</td></tr><tr><td>CL-02</td><td><code>test_wrapped_prose_lines_are_joined</code></td><td>Wrapped prose lines are joined</td><td>two lines split mid sentence</td><td>one continuous sentence</td></tr><tr><td>CL-03</td><td><code>test_numbers_and_course_codes_survive</code></td><td>Numbers and course codes are preserved</td><td>course code and credit line</td><td>21ADT201 and 163 both present</td></tr><tr><td>CL-04</td><td><code>test_repeated_headers_are_removed</code></td><td>Running headers and footers are removed</td><td>10 pages sharing one header line</td><td>header gone, body text kept</td></tr><tr><td>CL-05</td><td><code>test_clean_pages_keeps_page_order</code></td><td>Cleaning preserves page order</td><td>two pages of text</td><td>pages returned as [1, 2]</td></tr><tr><td>CL-06</td><td><code>test_empty_page_stays_flagged</code></td><td>An empty page stays flagged after cleaning</td><td>one empty page</td><td>is_empty is True</td></tr></table><h2>Chunking</h2><table><tr><th>ID</th><th>Test</th><th>What it checks</th><th>Input</th><th>Expected result</th></tr><tr><td>CH-01</td><td><code>test_chunks_keep_page_numbers</code></td><td>Every chunk carries document and page metadata</td><td>3 pages, 400 words each</td><td>page numbers 1-3, chunk ids prefixed by page</td></tr><tr><td>CH-02</td><td><code>test_no_chunk_crosses_a_page_boundary</code></td><td>No chunk spans two pages</td><td>same 3-page input</td><td>each chunk contains only its own page marker</td></tr><tr><td>CH-03</td><td><code>test_overlap_repeats_text</code></td><td>Overlap repeats the boundary text</td><td>60 tokens, size 20, overlap 5</td><td>last 5 words of chunk 1 start chunk 2</td></tr><tr><td>CH-04</td><td><code>test_chunk_size_is_respected</code></td><td>Chunks do not exceed the size limit</td><td>200 tokens, size 50</td><td>no chunk longer than 50 words</td></tr><tr><td>CH-05</td><td><code>test_invalid_overlap_rejected</code></td><td>An impossible overlap is refused</td><td>size 20, overlap 20</td><td>ValueError raised</td></tr><tr><td>CH-06</td><td><code>test_empty_pages_are_skipped</code></td><td>Empty pages produce no chunks</td><td>one empty page, one full page</td><td>one chunk, from page 2</td></tr><tr><td>CH-07</td><td><code>test_approx_tokens_counts_punctuation</code></td><td>The token approximation counts punctuation</td><td>&#x27;hello, world.&#x27;</td><td>4 tokens</td></tr></table><h2>Citation validation</h2><table><tr><th>ID</th><th>Test</th><th>What it checks</th><th>Input</th><th>Expected result</th></tr><tr><td>CT-01</td><td><code>test_extracts_bracket_page_formats</code></td><td>Bracket page citations are parsed</td><td>[p.12] and [p 24]</td><td>pages [12, 24]</td></tr><tr><td>CT-02</td><td><code>test_extracts_page_word_form</code></td><td>The long form is parsed</td><td>[page 7]</td><td>page [7]</td></tr><tr><td>CT-03</td><td><code>test_range_takes_first_page</code></td><td>A page range resolves to its first page</td><td>[pp.31-34]</td><td>page [31]</td></tr><tr><td>CT-04</td><td><code>test_no_citation_returns_empty</code></td><td>An answer with no citation returns nothing</td><td>plain sentence</td><td>empty list</td></tr><tr><td>CT-05</td><td><code>test_source_marker_resolves_to_page</code></td><td>A passage marker maps to its page</td><td>[S2] with pages 11 and 27 retrieved</td><td>page 27, valid citation true</td></tr><tr><td>CT-06</td><td><code>test_invalid_page_is_flagged</code></td><td>A page that was not retrieved is flagged</td><td>[p.99] with pages 11 and 27</td><td>invalid [99], no valid citation</td></tr><tr><td>CT-07</td><td><code>test_mixed_citations_split_correctly</code></td><td>Valid and invalid citations are separated</td><td>[p.11] and [p.99]</td><td>valid [11], invalid [99]</td></tr><tr><td>CT-08</td><td><code>test_source_index_out_of_range_is_ignored</code></td><td>An out-of-range passage marker is ignored</td><td>[S7] with one passage retrieved</td><td>no cited pages</td></tr></table><h2>Abstention</h2><table><tr><th>ID</th><th>Test</th><th>What it checks</th><th>Input</th><th>Expected result</th></tr><tr><td>AB-01</td><td><code>test_canonical_sentence_is_abstention</code></td><td>The standard refusal sentence is detected</td><td>the fixed sentence</td><td>True</td></tr><tr><td>AB-02</td><td><code>test_paraphrased_refusal_is_abstention</code></td><td>Paraphrased refusals are detected</td><td>&#x27;the document does not contain ...&#x27;</td><td>True</td></tr><tr><td>AB-03</td><td><code>test_real_answer_is_not_abstention</code></td><td>A real answer is not treated as a refusal</td><td>a sentence with a citation</td><td>False</td></tr><tr><td>AB-04</td><td><code>test_empty_answer_counts_as_abstention</code></td><td>An empty answer counts as a refusal</td><td>whitespace only</td><td>True</td></tr><tr><td>AB-05</td><td><code>test_answered_with_valid_citation_is_not_abstention</code></td><td>A cited answer is accepted</td><td>answer plus valid citation</td><td>no abstention</td></tr><tr><td>AB-06</td><td><code>test_missing_citation_is_a_citation_failure_not_an_abstention</code></td><td>A missing citation is scored, not hidden</td><td>answer with no citation</td><td>answer returned, citation failure recorded</td></tr><tr><td>AB-07</td><td><code>test_low_score_gate_only_when_configured</code></td><td>The retrieval-score floor only applies when set</td><td>low score, floor 0 and floor 0.5</td><td>no abstention, then abstention</td></tr><tr><td>AB-08</td><td><code>test_model_abstention_wins_even_with_citation</code></td><td>A model refusal wins over a citation</td><td>refusal sentence plus citation</td><td>abstained, reason model_abstained</td></tr></table><h2>Vector store</h2><table><tr><th>ID</th><th>Test</th><th>What it checks</th><th>Input</th><th>Expected result</th></tr><tr><td>VS-01</td><td><code>test_add_and_search_returns_closest_chunk</code></td><td>Search returns the nearest chunk</td><td>5 synthetic vectors</td><td>query vector returns its own chunk, score &gt; 0.99</td></tr><tr><td>VS-02</td><td><code>test_count_mismatch_rejected</code></td><td>Vector and chunk counts must match</td><td>3 vectors, 2 chunks</td><td>VectorStoreError raised</td></tr><tr><td>VS-03</td><td><code>test_wrong_dimension_rejected</code></td><td>Vector dimension must match the index</td><td>8-dim vectors into a 4-dim index</td><td>VectorStoreError raised</td></tr><tr><td>VS-04</td><td><code>test_save_and_load_round_trip</code></td><td>An index survives save and reload</td><td>4 vectors written to disk</td><td>4 vectors, same chunk ids, same search result</td></tr><tr><td>VS-05</td><td><code>test_load_missing_index_raises</code></td><td>Loading a missing index fails loudly</td><td>empty directory</td><td>VectorStoreError raised</td></tr><tr><td>VS-06</td><td><code>test_search_on_empty_index_returns_nothing</code></td><td>Searching an empty index returns nothing</td><td>no vectors added</td><td>empty list</td></tr></table>
+    <h2>The run</h2>
+    <p class="note">Captured output of <code>python -m pytest tests -v</code>, rendered as a terminal image and printed below as text.</p>
+    <img src="images/pytest_run.png" alt="pytest run">
+    <pre>============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /workspace/edgewise-campus-intelligence
+plugins: anyio-4.16.0, platformdirs-4.12.4
+collecting ... collected 43 items
+
+tests/test_abstention.py::test_canonical_sentence_is_abstention PASSED   [  2%]
+tests/test_abstention.py::test_paraphrased_refusal_is_abstention PASSED  [  4%]
+tests/test_abstention.py::test_real_answer_is_not_abstention PASSED      [  6%]
+tests/test_abstention.py::test_empty_answer_counts_as_abstention PASSED  [  9%]
+tests/test_abstention.py::test_answered_with_valid_citation_is_not_abstention PASSED [ 11%]
+tests/test_abstention.py::test_missing_citation_is_a_citation_failure_not_an_abstention PASSED [ 13%]
+tests/test_abstention.py::test_low_score_gate_only_when_configured PASSED [ 16%]
+tests/test_abstention.py::test_model_abstention_wins_even_with_citation PASSED [ 18%]
+tests/test_chunking.py::test_chunks_keep_page_numbers PASSED             [ 20%]
+tests/test_chunking.py::test_no_chunk_crosses_a_page_boundary PASSED     [ 23%]
+tests/test_chunking.py::test_overlap_repeats_text PASSED                 [ 25%]
+tests/test_chunking.py::test_chunk_size_is_respected PASSED              [ 27%]
+tests/test_chunking.py::test_invalid_overlap_rejected PASSED             [ 30%]
+tests/test_chunking.py::test_empty_pages_are_skipped PASSED              [ 32%]
+tests/test_chunking.py::test_approx_tokens_counts_punctuation PASSED     [ 34%]
+tests/test_citations.py::test_extracts_bracket_page_formats PASSED       [ 37%]
+tests/test_citations.py::test_extracts_page_word_form PASSED             [ 39%]
+tests/test_citations.py::test_range_takes_first_page PASSED              [ 41%]
+tests/test_citations.py::test_no_citation_returns_empty PASSED           [ 44%]
+tests/test_citations.py::test_source_marker_resolves_to_page PASSED      [ 46%]
+tests/test_citations.py::test_invalid_page_is_flagged PASSED             [ 48%]
+tests/test_citations.py::test_mixed_citations_split_correctly PASSED     [ 51%]
+tests/test_citations.py::test_source_index_out_of_range_is_ignored PASSED [ 53%]
+tests/test_cleaner.py::test_hyphenated_line_break_is_joined PASSED       [ 55%]
+tests/test_cleaner.py::test_wrapped_prose_lines_are_joined PASSED        [ 58%]
+tests/test_cleaner.py::test_numbers_and_course_codes_survive PASSED      [ 60%]
+tests/test_cleaner.py::test_repeated_headers_are_removed PASSED          [ 62%]
+tests/test_cleaner.py::test_clean_pages_keeps_page_order PASSED          [ 65%]
+tests/test_cleaner.py::test_empty_page_stays_flagged PASSED              [ 67%]
+tests/test_document_loader.py::test_accepts_valid_pdf PASSED             [ 69%]
+tests/test_document_loader.py::test_rejects_non_pdf PASSED               [ 72%]
+tests/test_document_loader.py::test_rejects_missing_file PASSED          [ 74%]
+tests/test_document_loader.py::test_rejects_empty_file PASSED            [ 76%]
+tests/test_document_loader.py::test_rejects_too_few_pages PASSED         [ 79%]
+tests/test_document_loader.py::test_rejects_garbage_pdf PASSED           [ 81%]
+tests/test_document_loader.py::test_extracts_one_entry_per_page PASSED   [ 83%]
+tests/test_document_loader.py::test_blank_pages_are_reported_not_dropped PASSED [ 86%]
+tests/test_vector_store.py::test_add_and_search_returns_closest_chunk PASSED [ 88%]
+tests/test_vector_store.py::test_count_mismatch_rejected PASSED          [ 90%]
+tests/test_vector_store.py::test_wrong_dimension_rejected PASSED         [ 93%]
+tests/test_vector_store.py::test_save_and_load_round_trip PASSED         [ 95%]
+tests/test_vector_store.py::test_load_missing_index_raises PASSED        [ 97%]
+tests/test_vector_store.py::test_search_on_empty_index_returns_nothing PASSED [100%]
+
+============================== 43 passed in 0.97s ==============================</pre>
+    <h2>What these tests do not cover</h2>
+    <p class="note">The model itself (no test calls Ollama or llama.cpp), end-to-end answer accuracy (EdgeBench measures that),
+    and Windows or Android (neither has been run).</p>
+    </body></html>
