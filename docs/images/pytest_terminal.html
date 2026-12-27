@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body { margin:0; padding:26px; background:#14110f; }
+.term { background:#1b1815; border:1px solid #2f2a26; border-radius:10px; overflow:hidden;
+        font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, monospace; }
+.bar { background:#221e1a; padding:9px 14px; display:flex; gap:7px; align-items:center; }
+.dot { width:11px; height:11px; border-radius:50%; }
+.body { padding:18px 20px 22px; font-size:13.5px; line-height:1.65; color:#e8e1d7; white-space:pre-wrap; }
+.prompt { color:#b9573a; }
+.ok { color:#8fae74; font-weight:600; }
+.dim { color:#8a8178; }
+</style></head>
+<body><div class="term">
+  <div class="bar">
+    <span class="dot" style="background:#c2603f"></span>
+    <span class="dot" style="background:#c9a227"></span>
+    <span class="dot" style="background:#6b7d5b"></span>
+  </div>
+  <div class="body"><span class="prompt">areeba@campusiq:~/edgewise-campus-intelligence$</span> python -m pytest tests -v
+<span class="dim">============================= test session starts ==============================</span>
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /workspace/edgewise-campus-intelligence
+plugins: anyio-4.16.0, platformdirs-4.12.4
+collecting ... collected 43 items
+
+tests/test_abstention.py::test_canonical_sentence_is_abstention <span class='ok'>PASSED</span>   [  2%]
+tests/test_abstention.py::test_paraphrased_refusal_is_abstention <span class='ok'>PASSED</span>  [  4%]
+tests/test_abstention.py::test_real_answer_is_not_abstention <span class='ok'>PASSED</span>      [  6%]
+tests/test_abstention.py::test_empty_answer_counts_as_abstention <span class='ok'>PASSED</span>  [  9%]
+tests/test_abstention.py::test_answered_with_valid_citation_is_not_abstention <span class='ok'>PASSED</span> [ 11%]
+tests/test_abstention.py::test_missing_citation_is_a_citation_failure_not_an_abstention <span class='ok'>PASSED</span> [ 13%]
+tests/test_abstention.py::test_low_score_gate_only_when_configured <span class='ok'>PASSED</span> [ 16%]
+tests/test_abstention.py::test_model_abstention_wins_even_with_citation <span class='ok'>PASSED</span> [ 18%]
+tests/test_chunking.py::test_chunks_keep_page_numbers <span class='ok'>PASSED</span>             [ 20%]
+tests/test_chunking.py::test_no_chunk_crosses_a_page_boundary <span class='ok'>PASSED</span>     [ 23%]
+tests/test_chunking.py::test_overlap_repeats_text <span class='ok'>PASSED</span>                 [ 25%]
+tests/test_chunking.py::test_chunk_size_is_respected <span class='ok'>PASSED</span>              [ 27%]
+tests/test_chunking.py::test_invalid_overlap_rejected <span class='ok'>PASSED</span>             [ 30%]
+tests/test_chunking.py::test_empty_pages_are_skipped <span class='ok'>PASSED</span>              [ 32%]
+tests/test_chunking.py::test_approx_tokens_counts_punctuation <span class='ok'>PASSED</span>     [ 34%]
+tests/test_citations.py::test_extracts_bracket_page_formats <span class='ok'>PASSED</span>       [ 37%]
+tests/test_citations.py::test_extracts_page_word_form <span class='ok'>PASSED</span>             [ 39%]
+tests/test_citations.py::test_range_takes_first_page <span class='ok'>PASSED</span>              [ 41%]
+tests/test_citations.py::test_no_citation_returns_empty <span class='ok'>PASSED</span>           [ 44%]
+tests/test_citations.py::test_source_marker_resolves_to_page <span class='ok'>PASSED</span>      [ 46%]
+tests/test_citations.py::test_invalid_page_is_flagged <span class='ok'>PASSED</span>             [ 48%]
+tests/test_citations.py::test_mixed_citations_split_correctly <span class='ok'>PASSED</span>     [ 51%]
+tests/test_citations.py::test_source_index_out_of_range_is_ignored <span class='ok'>PASSED</span> [ 53%]
+tests/test_cleaner.py::test_hyphenated_line_break_is_joined <span class='ok'>PASSED</span>       [ 55%]
+tests/test_cleaner.py::test_wrapped_prose_lines_are_joined <span class='ok'>PASSED</span>        [ 58%]
+tests/test_cleaner.py::test_numbers_and_course_codes_survive <span class='ok'>PASSED</span>      [ 60%]
+tests/test_cleaner.py::test_repeated_headers_are_removed <span class='ok'>PASSED</span>          [ 62%]
+tests/test_cleaner.py::test_clean_pages_keeps_page_order <span class='ok'>PASSED</span>          [ 65%]
+tests/test_cleaner.py::test_empty_page_stays_flagged <span class='ok'>PASSED</span>              [ 67%]
+tests/test_document_loader.py::test_accepts_valid_pdf <span class='ok'>PASSED</span>             [ 69%]
+tests/test_document_loader.py::test_rejects_non_pdf <span class='ok'>PASSED</span>               [ 72%]
+tests/test_document_loader.py::test_rejects_missing_file <span class='ok'>PASSED</span>          [ 74%]
+tests/test_document_loader.py::test_rejects_empty_file <span class='ok'>PASSED</span>            [ 76%]
+tests/test_document_loader.py::test_rejects_too_few_pages <span class='ok'>PASSED</span>         [ 79%]
+tests/test_document_loader.py::test_rejects_garbage_pdf <span class='ok'>PASSED</span>           [ 81%]
+tests/test_document_loader.py::test_extracts_one_entry_per_page <span class='ok'>PASSED</span>   [ 83%]
+tests/test_document_loader.py::test_blank_pages_are_reported_not_dropped <span class='ok'>PASSED</span> [ 86%]
+tests/test_vector_store.py::test_add_and_search_returns_closest_chunk <span class='ok'>PASSED</span> [ 88%]
+tests/test_vector_store.py::test_count_mismatch_rejected <span class='ok'>PASSED</span>          [ 90%]
+tests/test_vector_store.py::test_wrong_dimension_rejected <span class='ok'>PASSED</span>         [ 93%]
+tests/test_vector_store.py::test_save_and_load_round_trip <span class='ok'>PASSED</span>         [ 95%]
+tests/test_vector_store.py::test_load_missing_index_raises <span class='ok'>PASSED</span>        [ 97%]
+tests/test_vector_store.py::test_search_on_empty_index_returns_nothing <span class='ok'>PASSED</span> [100%]
+
+<span class="ok">============================== 43 passed in 0.97s ==============================</span></div>
+</div></body></html>
