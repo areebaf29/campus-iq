@@ -31,7 +31,7 @@ Layers, so the parts can be replaced without rewriting the rest:
 
 | Layer | Files | Responsibility |
 | --- | --- | --- |
-| Presentation | `app.py`, `campusiq/ui/` | upload, chat, citations, metrics |
+| Presentation | `app.py`, `chat.py`, `campusiq/ui/` | upload, chat, citations, metrics |
 | Application | `campusiq/pipeline.py` | orchestration of ingest, index, answer |
 | Knowledge processing | `campusiq/ingestion/` | validation, extraction, cleaning, chunking |
 | Retrieval | `campusiq/retrieval/` | embeddings, FAISS store, retriever |
@@ -98,7 +98,7 @@ This is the path that produced the numbers below, because Ollama could not be in
 
 The app is pinned to a light theme in `.streamlit/config.toml`: white background, near-black text, one brick accent, grey secondary text, light sidebar. That file overrides the operating system theme, so the product looks the same on every machine. The dashboards use the same palette.
 
-The interface is one conversation. The attached PDF sits at the top of the thread as a single file row with its page and chunk counts, questions run down the right in a tinted bubble, and answers come back on the left in grey with the cited page and the response and peak-memory timings inside the foot of the bubble. The composer is pinned to the bottom of the page and holds the attach control and the question in the same field, so there is no separate upload card and no step numbering. There is no status panel either: if the model or the embedding model is missing, one short line appears under the conversation saying what to run, and when everything works the user sees nothing about status at all.
+The interface is a conversation: questions right in a tinted bubble, answers left in light grey with the cited page and the timings inside the bubble, the attached document as a file row at the top, and the composer at the bottom with the PDF attach control inside it. There is no status panel: if the model or the embedding model is missing, one short line appears under the conversation saying what to run, and when everything works the user sees nothing about status at all.
 
 ## Dashboards
 
@@ -214,13 +214,14 @@ Full text in `experiments/results/failure_analysis.md`.
 ## Repository layout
 
 ```
-app.py                     Streamlit application
+app.py                     entry point and navigation (Chat, Evaluation)
 campusiq/                  product code, one package per layer
+chat.py                    the chat page
 edgebench/                 questions, runner, metrics, comparison, failures
 experiments/results/       measured CSVs, metrics JSON, failure analysis, comparison
 pages/2_Evaluation.py      the Evaluation views inside the app
 tools/                     dashboard build, test report, resumable index builder,
-                           pipeline figure
+                           pipeline figure, app screenshot
 docs/                      pipeline diagram, dashboards, screenshots, test cases,
                            walkthrough, tools and time note
 data/documents/            place the sample PDF here (not committed)
