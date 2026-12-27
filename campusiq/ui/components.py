@@ -24,15 +24,15 @@ HAIRLINE = "#e2e2e2"
 
 CSS = f"""
 <style>
-  .block-container {{padding-top: 2rem; max-width: 1060px;}}
+  .block-container {{padding-top: 3.4rem; max-width: 1060px;}}
 
-  .brandbar {{border-bottom: 2px solid {ACCENT}; padding-bottom: .9rem; margin-bottom: 1.4rem;}}
-  .brandbar .brand {{display:block; font-size:.68rem; letter-spacing:.24em; text-transform:uppercase;
-                     color:#8a8a8a; font-weight:700; margin-bottom:.3rem;}}
-  .brandbar .product {{display:block; font-family:Georgia,"Times New Roman",serif; font-size:2.05rem;
-                       font-weight:600; color:{INK}; line-height:1.15; letter-spacing:-.01em;}}
-  .brandbar .tag {{display:block; margin-top:.4rem; font-size:.9rem; color:{MUTED};
-                   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}}
+  .ciq-brand {{font-size:.7rem; letter-spacing:.24em; text-transform:uppercase; color:#8a8a8a;
+               font-weight:700; line-height:1.5;}}
+  .ciq-product {{font-family:Georgia,"Times New Roman",serif; font-size:2.05rem; font-weight:600;
+                 color:{INK}; line-height:1.2; letter-spacing:-.01em;}}
+  .ciq-tag {{font-size:.9rem; color:{MUTED}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+             line-height:1.5;}}
+  .ciq-rule {{border-top:2px solid {ACCENT}; margin:.55rem 0 1.3rem;}}
 
   .step {{display:flex; align-items:baseline; gap:.55rem; font-family:Georgia,"Times New Roman",serif;
           font-size:1.12rem; font-weight:600; color:{INK};}}
@@ -70,11 +70,10 @@ CSS = f"""
 def header() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
     st.markdown(
-        f"""<div class="brandbar">
-              <span class="brand">{BRAND}</span>
-              <span class="product">{PRODUCT}</span>
-              <span class="tag">{TAGLINE}</span>
-            </div>""",
+        f'<div class="ciq-brand">{BRAND}</div>'
+        f'<div class="ciq-product">{PRODUCT}</div>'
+        f'<div class="ciq-tag">{TAGLINE}</div>'
+        f'<div class="ciq-rule"></div>',
         unsafe_allow_html=True,
     )
 
