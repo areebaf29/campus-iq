@@ -1,0 +1,21 @@
+# CampusIQ ships light, on purpose.
+#
+# The product is used by university office staff on whatever machine they were
+# given, and a dark theme makes the citation cards and the grey captions hard to
+# read. These values are pinned so the app looks the same everywhere, whatever
+# the operating system theme is set to.
+
+[theme]
+base = "light"
+primaryColor = "#9c4a2f"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f7f7f7"
+textColor = "#111111"
+font = "sans serif"
+
+[server]
+headless = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
