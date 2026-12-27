@@ -98,6 +98,8 @@ This is the path that produced the numbers below, because Ollama could not be in
 
 The app is pinned to a light theme in `.streamlit/config.toml`: white background, near-black text, one brick accent, grey secondary text, light sidebar. That file overrides the operating system theme, so the product looks the same on every machine. The dashboards use the same palette.
 
+The interface is two cards, one per step, each with its number in the accent colour. The answer reads first, with one grey line beneath it for the page cited, the response time and the peak memory. There is no status panel: if the model or the embedding model is missing, one short line appears inside the document card saying what to run, and when everything works the user sees nothing about status at all.
+
 ## Dashboards
 
 ![Answer quality: 48% correct, 10% citation correct, every unanswerable question refused, and the top-5 against top-2 comparison](docs/images/quality.png)
