@@ -74,7 +74,7 @@ with st.sidebar:
 
     if STATE.index_dir:
         st.success(f"Index loaded: {Path(STATE.index_dir).name}")
-    if st.button("Clear conversation", use_container_width=True):
+    if st.button("Clear conversation", width="stretch"):
         STATE.messages = []
         st.rerun()
 
