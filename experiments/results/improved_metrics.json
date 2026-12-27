@@ -1,0 +1,27 @@
+{
+  "questions": 25,
+  "graded": 25,
+  "answerable_questions": 20,
+  "unanswerable_questions": 5,
+  "overall_accuracy": 0.48,
+  "easy_accuracy": 0.3,
+  "hard_accuracy": 0.4,
+  "abstention_accuracy": 1.0,
+  "citation_accuracy": 0.1,
+  "unsupported_answer_rate": 0.25,
+  "hallucination_rate": 0.25,
+  "false_abstention_rate": 0.3,
+  "mean_latency_seconds": 29.532,
+  "median_latency_seconds": 30.246,
+  "p95_latency_seconds": 40.552,
+  "peak_memory_mb": 1677.8,
+  "recall_at_k": 0.75,
+  "counts": {
+    "correct": 12,
+    "correct_easy": 3,
+    "correct_hard": 4,
+    "correct_abstentions": 5,
+    "answerable_cited_expected_page": 2,
+    "recall_hits": 15
+  }
+}

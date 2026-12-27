@@ -1,0 +1,18 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct, Q4_K_M, 1.54B parameters",
+  "runtime": "llama.cpp, 1 CPU thread, no GPU",
+  "embeddings": "nomic-embed-text v1.5, 768 dimensions, local",
+  "chunk_size": 500,
+  "chunk_overlap": 100,
+  "top_k": 5,
+  "evidence_tokens": 600,
+  "max_tokens": 160,
+  "temperature": 0.1,
+  "num_ctx": 2048,
+  "not_measured": [
+    ["Faster hardware", "Not measured. This is one CPU core at 1.9 GB RAM; a laptop with four cores should be quicker, but that number does not exist yet."],
+    ["Ollama runtime", "Not measured. Ollama could not be installed on the build machine, so every figure comes from the llama.cpp adapter on the same model weights."],
+    ["800/150 chunking", "Not measured yet. The index is built; the run has not finished, so there is no before-and-after column."],
+    ["First question after launch", "Excluded. Model load time is not in these figures; the model was warmed before timing started."]
+  ]
+}
