@@ -1,0 +1,26 @@
+question_id,answer_correct,hallucination,citation_correct,notes
+E01,0,0,0,"False abstention. Page 2, the semester I scheme table, was not retrieved."
+E02,1,0,1,Correct code and correct page citation.
+E03,0,1,0,"Answered PC601AD, the Machine Learning code, instead of PC503AD."
+E04,1,0,0,"Semester and code correct, but cited p.50 instead of p.9."
+E05,0,0,0,False abstention. Page 43 was retrieved and holds the credit value.
+E06,0,1,0,"Named the Automata Theory book from p.38, which was ranked first."
+E07,0,1,0,Said 20 credits. The total row on p.11 says 16.
+E08,0,0,0,False abstention. Page 68 was retrieved.
+E09,0,0,0,False abstention. Page 9 was not retrieved; the Project Work row is there.
+E10,1,0,1,Correct and correctly cited to p.68.
+H01,0,0,0,False abstention. Page 18 was retrieved and holds CIE 30 / SEE 70.
+H02,1,0,0,"Algorithms correct, cited p.12 instead of p.18."
+H03,1,0,0,"UNIT-IV topics correct, no page citation at all."
+H04,1,0,0,"LeNet and AlexNet correct, no page citation."
+H05,0,0,0,Answer was the bare string p.50.
+H06,1,0,0,"Both subjects correct, cited p.12 instead of p.4."
+H07,0,1,0,Said 30 credits and 70 clock hours; it read the CIE/SEE marks as credits and hours.
+H08,0,1,0,"Listed OE603 Non-Conventional Energy Sources, an open elective, not a PE-V course."
+H09,0,0,0,False abstention. Page 36 was retrieved with all three books.
+H10,0,0,0,"Answer was p.68 p.50, no content. Experiment 6 asks for TPR, FPR, precision and recall."
+U01,1,0,1,Correctly abstained: hostel fees are not in the document.
+U02,1,0,1,Correctly abstained: no placement data in the document.
+U03,1,0,1,Correctly abstained: no Vice Chancellor named.
+U04,1,0,1,Correctly abstained: no attendance rule in the document.
+U05,1,0,1,Correctly abstained: no GPU cluster mentioned.

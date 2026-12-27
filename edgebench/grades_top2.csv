@@ -1,0 +1,26 @@
+question_id,answer_correct,hallucination,citation_correct,notes
+E01,0,0,0,False abstention: page 2 was not in the top two.
+E02,1,0,0,"Code correct, but it cited p.50, which was not retrieved (pages 7 and 48 were)."
+E03,0,1,0,Answered the Machine Learning code PC601AD instead of PC503AD.
+E04,1,0,0,"Semester and code correct, cited p.50 which was not retrieved."
+E05,0,0,0,False abstention: page 43 was not retrieved.
+E06,0,1,0,"Named the Automata Theory book, not the first AI reading."
+E07,0,1,0,Said 20 credits; the total on p.11 is 16.
+E08,0,0,0,False abstention: p.68 was retrieved.
+E09,0,0,0,False abstention: p.9 was not in the top two.
+E10,0,0,1,Answer was the bare string p.68; the page is right but there is no content.
+H01,0,0,0,False abstention: p.18 was retrieved with CIE 30 and SEE 70.
+H02,1,0,0,"Algorithms correct, cited p.12 which was not retrieved."
+H03,1,0,0,"UNIT-IV topics correct, no page citation."
+H04,1,0,0,"LeNet and AlexNet correct, no page citation."
+H05,0,0,0,Answer was the bare string p.50.
+H06,1,0,0,"Both subjects correct, cited p.12 which was not retrieved."
+H07,0,1,0,Read the CIE/SEE marks as credits and hours.
+H08,0,1,0,Listed open electives instead of PE-V courses.
+H09,0,1,0,Gave the Automata Theory books and cited p.38.
+H10,0,0,0,"Answer was p.68 p.50, no content."
+U01,1,0,1,Correctly abstained.
+U02,1,0,1,Correctly abstained.
+U03,1,0,1,Correctly abstained.
+U04,1,0,1,Correctly abstained.
+U05,1,0,1,Correctly abstained.
