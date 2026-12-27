@@ -9,17 +9,17 @@ PRODUCT = "CampusIQ"
 CSS = """
 <style>
   .block-container {padding-top: 2.2rem; max-width: 1080px;}
-  .brandbar {display:flex; align-items:baseline; gap:.6rem; border-bottom:2px solid #1f2937; padding-bottom:.6rem; margin-bottom:1.1rem;}
-  .brandbar .brand {font-size:.78rem; letter-spacing:.22em; color:#6b7280; font-weight:600;}
-  .brandbar .product {font-size:1.6rem; font-weight:700; color:#111827;}
-  .brandbar .tag {margin-left:auto; font-size:.8rem; color:#6b7280;}
+  .brandbar {display:flex; align-items:baseline; gap:.6rem; border-bottom:1px solid #e2e2e2; padding-bottom:.6rem; margin-bottom:1.1rem;}
+  .brandbar .brand {font-size:.78rem; letter-spacing:.22em; color:#6b6b6b; font-weight:700;}
+  .brandbar .product {font-family:Georgia,serif; font-size:1.6rem; font-weight:600; color:#111111;}
+  .brandbar .tag {margin-left:auto; font-size:.8rem; color:#6b6b6b;}
   .pill {display:inline-block; padding:.15rem .55rem; border-radius:999px; font-size:.72rem; font-weight:600;}
-  .pill-on {background:#e7f5ec; color:#166534;}
-  .pill-off {background:#fdecec; color:#991b1b;}
-  .cite {font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.78rem; background:#f3f4f6;
-         color:#111827; padding:.08rem .38rem; border-radius:4px; margin-left:.25rem;}
-  .evidence-head {font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:#6b7280;}
-  .metricline {font-size:.8rem; color:#4b5563;}
+  .pill-on {background:#f4ece8; color:#9c4a2f;}
+  .pill-off {background:#f2f2f2; color:#6b6b6b;}
+  .cite {font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.78rem; background:#f4f4f4;
+         color:#111111; padding:.08rem .38rem; border-radius:4px; margin-left:.25rem;}
+  .evidence-head {font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:#6b6b6b;}
+  .metricline {font-size:.8rem; color:#6b6b6b;}
 </style>
 """
 
