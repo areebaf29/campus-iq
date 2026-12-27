@@ -59,6 +59,20 @@ All 25 questions were run: 10 easy, 10 hard, 5 unanswerable. Everything below is
 - **All 5 unanswerable questions were refused correctly**, so it does not invent answers when the document is silent. It is too quick to refuse when the answer is there, which is the trade I would tune next.
 - **29.5 seconds average, 40 seconds at the 95th percentile, 1.67 GB peak memory.** Single CPU core, 1.5B model. On a laptop with four or eight cores this should be several times faster; I have not measured that, so I will not claim it.
 
+## The one setting I changed, and what it did
+
+The brief asks for one changed setting, re-run, before and after. I changed how many passages the model gets: five down to two, everything else identical, all 25 questions, graded the same way.
+
+Overall accuracy went 48.0% to 44.0%. Easy questions 30.0% to 20.0%. Hard stayed at 40.0%. Citation accuracy 10.0% to 5.0%. The expected page was retrieved 75.0% of the time with five passages and 50.0% with two. Invented facts rose from 25.0% to 30.0%. False abstentions actually improved, 30.0% to 25.0%. Answers got faster, 29.5 seconds down to 25.1, because the prompt is half as long.
+
+What it means: with five passages the right page was usually somewhere in the prompt; with two it often was not, and everything downstream fell with it. Less evidence bought speed and cost accuracy. So the honest next step is the other direction, more evidence with better chunking, not less.
+
+## The second experiment that changed nothing
+
+I also tried 800-token chunks with 150 overlap against 500 with 100. Every quality number came out identical: 48.0% accuracy, 10.0% citation, 75.0% retrieval, 25.0% invented facts, 30.0% false abstention. Latency and memory moved by under a second and four megabytes.
+
+That is not a broken experiment, it is the finding. Every page of this syllabus is shorter than 500 tokens, so one page becomes one chunk at both settings. The index went from 74 chunks to 70 and retrieval returned the same pages for all 25 questions, so chunk size had nothing to act on. I am reporting it as a null result rather than picking settings until something improved.
+
 ## The three failures, in my words
 
 **One: it read the marks as credits.** Asked how many credits one course carries, it said 30 credits and a 70 hour exam. Those are the internal assessment and end-semester marks columns from the scheme table, sitting right next to the credits column. The model saw a row of numbers and picked the wrong two. Fix: parse those tables into labelled fields when the PDF is ingested, and hand the model a row that says "credits: 2, CIE: 30, SEE: 70" instead of raw text.
@@ -68,6 +82,8 @@ All 25 questions were run: 10 easy, 10 hard, 5 unanswerable. Everything below is
 **Three: confident and wrong on an easy question.** Asked for the AI course code, it answered the Machine Learning code. Page 35, which has the right answer, was the top retrieved passage, and it still picked a code from a neighbouring passage. Fix: fewer passages with more text each, and make the model name the passage it used before it answers.
 
 ## If they push back
+
+**"Your experiment showed no change. Was it worth running?"** Yes, because it told me where the bottleneck is not. Chunk size is not the lever on a 69-page syllabus with short pages; the answering step is. That is why the next three fixes are about how evidence is presented, not how it is cut.
 
 **"Why is accuracy only 48%?"** Because I ran a 1.5B model on one CPU core with a 600-token evidence budget and reported what came out. The value of the number is that it is real and it points at the three fixes above. A bigger budget and structured tables are the next step, and I know which one to do first.
 
