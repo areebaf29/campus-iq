@@ -111,8 +111,7 @@ def dashboard() -> None:
         unsafe_allow_html=True,
     )
     st.caption(
-        "Local files only. The page reflects the newest results in experiments/results/ each time it renders; "
-        "it is not a live feed and does not fetch anything from the internet."
+        "The page reflects the newest results in experiments/results/ each time it renders; it is not a live feed."
     )
 
     counts = base["counts"]
